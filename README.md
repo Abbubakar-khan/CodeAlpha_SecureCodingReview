@@ -1,30 +1,28 @@
-# CodeAlpha Secure Coding Review
+# CodeAlpha Cyber Security — Task 3: Secure Coding Review
 
-A secure coding review report completed as part of the **CodeAlpha Cyber Security Internship**.
+**Author:** Muhammad Abbubakar · Rustam, Mardan, Pakistan
 
-## Overview
+For this task I sat down with a small Python login application
+(Flask-style, SQLite) and read it slowly, line by line, the way an
+attacker would. I checked what I found against the OWASP Top 10 (2021)
+so I was not just guessing. Full report:
+`Secure-Coding-Review-Report-CodeAlpha.pdf`
 
-Secure coding is essential for building software that protects users, data, and systems from exploitation. This project presents a structured review of secure coding practices, highlighting common weaknesses that can introduce vulnerabilities and the defensive techniques developers can apply to reduce risk throughout the software development lifecycle.
+## What I found
 
-## Repository Contents
+| # | Problem | Severity |
+|---|---|---|
+| 1 | SQL injection in the login query | Critical |
+| 2 | Passwords saved in plain text | High |
+| 3 | Secret key written directly in the code | High |
+| 4 | No input validation, very weak passwords allowed | Medium |
+| 5 | Error messages reveal which usernames exist | Medium |
+| 6 | No limit on login attempts (brute force) | Low |
 
-- `Secure-Coding-Review-Report-CodeAlpha.pdf` — The complete secure coding review report.
-
-## Key Focus Areas
-
-- Validating and sanitizing user input to prevent injection attacks.
-- Applying the principle of least privilege and proper access control.
-- Handling authentication, sessions, and sensitive data securely.
-- Avoiding hard-coded secrets and using secure configuration practices.
-- Implementing safe error handling without exposing sensitive system details.
-- Keeping dependencies updated and reviewing code for known vulnerability patterns.
-
-## Purpose
-
-The goal of this project is to demonstrate how systematic code review and secure development practices help identify weaknesses early, strengthen application security, and support the delivery of more resilient software.
-
-## Author
-
-**Muhammad Abbubakar**
-
-CodeAlpha Cyber Security Internship
+The SQL injection was real, not theory — typing `' OR '1'='1` as the
+username got straight past the login. For every finding I showed the
+unsafe code, explained the risk without jargon, and then gave the fixed
+version: parameterised queries, salted password hashing, secrets in
+environment variables, proper validation, one generic error message,
+and rate limiting. The report ends with a short checklist I now use on
+my own code before I share anything.
